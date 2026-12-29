@@ -1,0 +1,11 @@
+[package]
+name = "wsm-platform"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+chrono.workspace = true
+sysinfo.workspace = true
+thiserror.workspace = true
+wsm-core = { path = "../wsm-core" }
