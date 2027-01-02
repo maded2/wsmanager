@@ -1,7 +1,7 @@
 # wsmanager — Technical Decisions & Architecture Specification
 
 **Status:** Implemented (v0.1.0)  
-**Target Platforms:** macOS (`aarch64-apple-darwin`) and Linux (`aarch64-unknown-linux-gnu` / X11 & Wayland)  
+**Target Platforms:** macOS (`aarch64-apple-darwin`) and Linux (`aarch64-unknown-linux-gnu`, `x86_64-unknown-linux-gnu` / X11 & Wayland)  
 **Toolchain:** Pure Rust (`rustc 1.92.0`), Cargo workspace (`wsm-core`, `wsm-platform`, `wsm-plugin`, `wsm-ui`)
 
 This document records the concrete architectural, UI/UX, platform, and build decisions made during the implementation of `wsmanager`.
@@ -78,4 +78,4 @@ This document records the concrete architectural, UI/UX, platform, and build dec
 ## 7. Release Packaging
 
 - **macOS (`arm64`):** Built natively with `cargo build --release -p wsm-ui` and packaged as `dist/macos/wsmanager.app` (`Info.plist`, `wsmanager.icns`) and `dist/macos/wsmanager-0.1.0-macos-arm64.tar.gz`.
-- **Linux (`aarch64`):** Built inside Docker (`rust:1.92-bookworm` with `libxkbcommon-dev`, `libwayland-dev`, `libx11-dev`, `libxcursor-dev`, `libxi-dev`, `libxrandr-dev`, `libfontconfig1-dev`) and packaged as `dist/linux/wsmanager-0.1.0-linux-arm64.tar.gz` with `wsmanager.desktop` and `wsmanager.png`.
+- **Linux (`aarch64` & `amd64`):** Built inside Docker (`rust:1.92-bookworm` with `libxkbcommon-dev`, `libwayland-dev`, `libx11-dev`, `libxcursor-dev`, `libxi-dev`, `libxrandr-dev`, `libfontconfig1-dev`) for both `linux/arm64` and `linux/amd64`, and packaged as `dist/linux/wsmanager-0.1.0-linux-arm64.tar.gz` and `dist/linux/wsmanager-0.1.0-linux-amd64.tar.gz` with `wsmanager.desktop` and `wsmanager.png`.
